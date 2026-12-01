@@ -1,0 +1,21 @@
+from evalgate.questions import make_questions
+
+
+def test_length():
+    assert len(make_questions(30)) == 30
+
+
+def test_same_seed_same_questions():
+    assert make_questions(10, seed=1) == make_questions(10, seed=1)
+
+
+def test_different_seed_differs():
+    assert make_questions(10, seed=1) != make_questions(10, seed=2)
+
+
+def test_answers_match_prompts():
+    for q in make_questions(20):
+        words = q["prompt"].split()
+        a = int(words[2])
+        b = int(words[4].rstrip("?"))
+        assert q["answer"] == str(a * b)
