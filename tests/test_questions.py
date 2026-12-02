@@ -1,3 +1,21 @@
+"""
+==================================================
+Program Name: test_questions.py
+Project: EvalGate
+Author: Benjamin Redlich
+Date Created: 01/12/2026
+Python Version: 3.13 (CI uses 3.12)
+Claude Version / Model Version: Claude Sonnet 5.5 (claude-sonnet-5-5)
+
+Purpose:
+Tests for the question set in questions.py.
+
+Checks the number of questions, that the same seed gives the same
+questions, that a different seed gives different questions, and that each
+stored answer matches the numbers in its prompt.
+==================================================
+"""
+
 from evalgate.questions import make_questions
 
 
