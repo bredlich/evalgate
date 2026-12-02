@@ -17,14 +17,16 @@ saved to and loaded from a JSON file.
 """
 
 import json
+import re
 
 
 def run_eval(model_fn, questions):
     results = []
     for q in questions:
         reply = model_fn(q["prompt"])
-        # Models often add a full stop or a comma to a number, so strip both.
-        cleaned = reply.strip().rstrip(".").replace(",", "")
+        numbers = re.findall(r"\d[\d,]*", reply)
+        # Take the last number, since a model may write its working first.
+        cleaned = numbers[-1].replace(",", "") if numbers else ""
         results.append(
             {
                 "id": q["id"],

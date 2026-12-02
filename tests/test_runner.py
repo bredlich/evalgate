@@ -12,7 +12,9 @@ Tests for the runner in runner.py, using fake models.
 
 One fake model is always right and one is always wrong, so the correct
 score is known in advance. Also checks that a reply with a comma and a full
-stop is accepted, and that results survive being saved and loaded.
+stop is accepted, that working before the answer is accepted, that a reply
+with no number is marked wrong, and that results survive being saved and
+loaded.
 ==================================================
 """
 
@@ -45,6 +47,18 @@ def test_full_stop_and_comma_accepted():
     questions = [{"id": 0, "prompt": "x", "answer": "1234"}]
     results = run_eval(lambda p: "1,234.", questions)
     assert results[0]["correct"]
+
+
+def test_working_before_answer_accepted():
+    questions = [{"id": 0, "prompt": "x", "answer": "2279"}]
+    results = run_eval(lambda p: "43 × 53 = 2279", questions)
+    assert results[0]["correct"]
+
+
+def test_reply_with_no_number_is_wrong():
+    questions = [{"id": 0, "prompt": "x", "answer": "2279"}]
+    results = run_eval(lambda p: "I am not sure", questions)
+    assert not results[0]["correct"]
 
 
 def test_save_and_load(tmp_path):
